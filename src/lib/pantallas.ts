@@ -1,3 +1,9 @@
+// Dirección de otra pantalla de Aptus: en onslate, https://<nombre>.onslate.com/ (igual que siempre); con
+// VITE_PANTALLAS_BASE (p. ej. https://aptuslegal.app/aptus) apunta a <base>/<nombre>/, que sí se puede incrustar en Books y Creator.
+const pantalla = (nombre: string) => {
+  const base = ((import.meta.env ? import.meta.env.VITE_PANTALLAS_BASE as string | undefined : '') || '').replace(/\/+$/, '')
+  return base ? `${base}/${nombre}/` : `https://${nombre}.onslate.com/`
+}
 // Catálogo de pantallas de Aptus (una Slate cada una), agrupadas en el orden en que se trabaja:
 // capturar → revisar → facturar → CFDI → cobrar → reportes, más la configuración.
 // Cada enlace lleva ?organization_id= y, salvo en las capturas, ?origin= al menú, para que su
@@ -12,7 +18,7 @@ export interface Pantalla {
 }
 export interface Seccion { id: string; titulo: string; descripcion: string; color: string; pantallas: Pantalla[] }
 
-const slate = (name: string) => `https://${name}.onslate.com/`
+const slate = (name: string) => pantalla(name)
 
 export const SECCIONES: Seccion[] = [
   {
